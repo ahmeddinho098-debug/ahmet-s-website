@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of a creative frontend developer.">
+  <title>ahmet apdizalem ali — Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --text: #171717;
+      --muted: #686868;
+      --card: #ffffff;
+      --accent: #ff5c35;
+      --line: #dfddd6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 32px; }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 24px;
+      font-size: clamp(54px, 8vw, 96px);
+      line-height: .92;
+      letter-spacing: -5px;
+    }
+
+    h1 em { font-family: Georgia, serif; font-weight: 400; }
+
+    .intro {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .button.primary { background: var(--text); color: white; }
+    .button.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .button.secondary:hover { background: var(--text); color: white; }
+
+    .portrait {
+      aspect-ratio: 4 / 5;
+      border-radius: 220px 220px 20px 20px;
+      overflow: hidden;
+      background: #d9d3c8;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+
+    section { padding: 90px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      margin: 8px 0 0;
+      font-size: clamp(38px, 5vw, 58px);
+      letter-spacing: -3px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .project-image {
+      height: 330px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .project:hover img { transform: scale(1.03); }
+
+    .project-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px;
+    }
+
+    .project-info h3 { margin: 0 0 6px; font-size: 20px; }
+    .project-info p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .arrow {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about h2 { margin-top: 0; }
+
+    .about p {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      font-size: 13px;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 120px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .container { width: min(100% - 28px, 1120px); }
+      nav { height: 72px; }
+      .nav-links { gap: 16px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 70px 0; }
+      .portrait { max-width: 420px; }
+      h1 { letter-spacing: -3px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .project-image { height: 260px; }
+      .about { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links a:first-child { display: none; }
+      h1 { font-size: 50px; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+      section { padding: 60px 0; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#">AM<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@example.com">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Frontend Developer</div>
+        <h1>I create digital <em>experiences.</em></h1>
+        <p class="intro">I’m Alex, a designer and developer focused on building thoughtful, accessible products that turn ideas into memorable experiences.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">View my work</a>
+          <a class="button secondary" href="mailto:hello@example.com">Let's talk</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85" alt="Portrait of Alex Morgan">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" id="work">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Selected work</div>
+          <h2>Recent projects</h2>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <article class="project">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85" alt="Design workspace project">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Studio website</h3>
+              <p>Branding · Web design</p>
+            </div>
+            <span class="arrow">↗</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?auto=format&fit=crop&w=1200&q=85" alt="Mobile application project">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Finance app</h3>
+              <p>Product design · Development</p>
+            </div>
+            <span class="arrow">↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container about" id="about">
+      <div>
+        <div class="eyebrow">About me</div>
+        <h2>Curious by nature.</h2>
+      </div>
+      <div>
+        <p>I combine design thinking with clean code to create websites that feel clear, useful, and human. When I’m not working, you’ll find me exploring photography, music, and new places.</p>
+        <div class="skills" aria-label="Skills">
+          <span class="skill">HTML & CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">UI/UX Design</span>
+          <span class="skill">React</span>
+          <span class="skill">Figma</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Alex Morgan</span>
+    <span>Designed & built with care</span>
+  </footer>
+</body>
+</html>
